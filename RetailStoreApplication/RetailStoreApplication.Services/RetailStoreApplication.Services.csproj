@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Interfaces\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Add a ProjectReference to the project that defines the DTOs -->
+    <ProjectReference Include="..\RetailStoreApplication.Data\RetailStoreApplication.Data.csproj" />
+    <ProjectReference Include="..\RetailStoreApplication.Models\RetailStoreApplication.Models.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,142 @@
+Question Answers related to project
+
+Why did you choose this architecture (API → Services → Data → Models)?
+✅ Senior Level Answer
+
+I used a layered architecture to enforce separation of concerns.
+
+The API layer handles routing and request/response contracts.
+
+The Service layer encapsulates domain logic and is testable in isolation.
+
+The Data layer abstracts storage and can later be replaced with a real database without affecting the logic.
+
+The Models layer holds DTOs, enforcing clean boundaries.
+
+This approach makes the solution maintainable, testable, and extensible — essential if the system evolves with real DB, caching, or microservices later.
+
+🟦 Mid-Level Answer
+
+I separated the code so each layer has its own job.
+API handles endpoints, services do the logic, data gives stored records, and models hold shared structures.
+This makes code easier to maintain and test.
+
+=======================================
+
+2️⃣ Why did you use Dependency Injection?
+✅ Senior Answer
+
+DI improves modularity and testability. It ensures loose coupling: instead of creating service instances directly, they are registered and resolved via the framework.
+It allows mocking dependencies in unit tests and avoids resource misuse — especially important for reusable HttpClient instances to prevent socket exhaustion.
+
+🟦 Mid-Level Answer
+
+I used DI so services can be reused and tested easily. It also helps avoid manually creating objects everywhere.
+
+=======================================
+3️⃣ Why HttpClient?
+✅ Senior Answer
+
+HttpClient integrates with .NET's HttpClientFactory, allowing connection pooling, retry logic, caching, timeouts, and Polly resilience patterns.
+It’s also async-based and lightweight, which is ideal for scalable web services.
+
+🟦 Mid-Level Answer
+
+Because it’s the recommended way in .NET for calling external APIs and supports async easily.
+=======================================
+
+4️⃣ How did you approach the product pair frequency logic?
+✅ Senior Answer
+
+Instead of brute-force comparing every product repeatedly, I generated combinations per order and normalized them using an ordered string key.
+Then I grouped and counted pairs using LINQ.
+This reduces redundant comparisons and has better runtime characteristics when scaled to thousands of orders.
+
+🟦 Mid-Level Answer
+
+I took every order and created product pairs, then grouped them and counted how many times each pair appeared. LINQ helped simplify this.
+=======================================
+
+5️⃣ If data grows to millions of rows, what changes?
+✅ Senior Answer
+
+I would:
+
+Migrate the in-memory data layer to EF Core with indexed DB tables
+
+Add Redis caching for frequently accessed computed results
+
+Use pagination and batching strategies
+
+Convert heavy analytics into async processing or background jobs (Azure Functions / Hangfire)
+
+For reporting workloads, I’d consider pre-aggregated warehouse tables to avoid expensive recomputation.
+
+🟦 Mid-Level Answer
+
+I’d move the data to a real database and add caching. Also, I’d avoid loading everything into memory at once and use pagination.
+=======================================
+
+6️⃣ How did you test your logic mentally before relying on unit tests?
+✅ Senior Answer
+
+I validated assumptions using boundary checks:
+
+Orders with one product
+
+Duplicate products within an order
+
+Year filtering edge cases
+
+Empty datasets
+
+High/low purchase totals
+
+This helped ensure tests would align with expected business rules and prevented unit-test-driven blind spots.
+
+🟦 Mid-Level Answer
+
+I checked some values manually and compared expected outputs before running the tests.
+
+=======================================
+7️⃣ What would you improve with more time?
+✅ Senior Answer
+
+I would:
+
+Add FluentValidation for request parameters
+
+Introduce caching and retry policies
+
+Add domain events or CQRS if requirements grow
+
+Add logging and monitoring using Serilog + Application Insights
+
+These are production-hardening improvements rather than functional ones.
+
+🟦 Mid-Level Answer
+
+I’d add validation, logging, and maybe improve error handling.
+
+=======================================
+8️⃣ How would you secure the partner API call?
+✅ Senior Answer
+
+I would add:
+
+Authentication & authorization policies
+
+Rate limiting & throttling
+
+Timeout policies
+
+Proper exception handling and structured logging
+
+If credentials were required, they would be stored securely in Key Vault or environment secrets.
+
+🟦 Mid-Level Answer
+
+I’d add authentication and handle errors properly if the partner API fails.
+
+
+===========================
